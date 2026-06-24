@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walter Tosto S.p.A. — L'Impero dell'Acciaio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#f5f4f0;color:#1a1a1a;min-height:100vh}
+#wt{max-width:780px;margin:0 auto;padding:2rem 1rem}
+.g-scr{display:none;padding:1rem 0;animation:fadeIn .3s ease}
+.g-scr.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Colors */
+:root{
+  --gold:#BA7517;--gold-bg:#FAEEDA;--gold-dark:#633806;
+  --bg:#f5f4f0;--bg2:#ffffff;--bg3:#f0ede8;
+  --text:#1a1a1a;--text2:#555;--text3:#888;
+  --border:#ddd;--border2:#bbb;
+  --success-bg:#EAF3DE;--success:#3B6D11;--success-border:#639922;
+  --error-bg:#FCEBEB;--error:#A32D2D;--error-border:#E24B4A;
+  --radius:8px;--radius-lg:12px
+}
+
+/* Layout */
+.g-center{text-align:center}
+.g-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem}
+.g-h2{font-size:20px;font-weight:500;color:var(--text);margin-bottom:6px}
+.g-sub{font-size:13px;color:var(--text3);margin-bottom:1rem}
+.g-btn{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:10px 24px;font-size:14px;color:var(--text);cursor:pointer;margin:4px;transition:all .15s;font-family:inherit}
+.g-btn:hover{background:var(--bg3);border-color:#999}
+.g-btn.primary{background:var(--gold);border-color:var(--gold);color:#fff}
+.g-btn.primary:hover{background:var(--gold-dark);border-color:var(--gold-dark)}
+
+/* Intro */
+.wt-logo{font-size:26px;font-weight:600;color:var(--text);letter-spacing:2px;margin-bottom:4px}
+.wt-tag{font-size:12px;color:var(--text3);letter-spacing:5px;text-transform:uppercase;margin-bottom:1.5rem}
+.wt-divider{width:100px;height:1px;background:var(--border2);margin:1rem auto}
+.g-metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:1.5rem 0}
+.g-metric{background:var(--bg3);border-radius:var(--radius);padding:1rem;text-align:center}
+.g-metric-val{font-size:22px;font-weight:500;color:var(--gold);margin-bottom:3px}
+.g-metric-lbl{font-size:11px;color:var(--text3)}
+.intro-quote{font-style:italic;color:var(--gold);font-size:13px;border-left:3px solid var(--gold);padding-left:12px;margin-top:1rem;text-align:left}
+
+/* Timeline */
+.tl-wrap{position:relative;padding-left:30px;margin:1rem 0}
+.tl-wrap::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold),#ddd)}
+.tl-item{position:relative;margin-bottom:10px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;cursor:pointer;transition:border-color .15s}
+.tl-item:hover{border-color:var(--gold)}
+.tl-item::before{content:'';position:absolute;left:-24px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
+.tl-year{font-size:12px;font-weight:600;color:var(--gold);margin-bottom:3px}
+.tl-text{font-size:14px;color:var(--text);line-height:1.5}
+.tl-detail{font-size:12px;color:var(--text2);margin-top:6px;display:none;line-height:1.6;border-top:1px solid var(--border);padding-top:6px}
+.tl-item.open .tl-detail{display:block}
+.tl-hint{font-size:11px;color:var(--text3);position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+
+/* Quiz */
+.q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;font-size:13px;color:var(--text2)}
+.q-pts{font-weight:600;color:var(--gold)}
+.q-bar-wrap{width:100%;height:5px;background:var(--bg3);border-radius:3px;margin-bottom:1.25rem;overflow:hidden}
+.q-bar-fill{height:100%;background:var(--gold);border-radius:3px;transition:width .3s}
+.q-text{font-size:15px;color:var(--text);line-height:1.6;text-align:center;margin-bottom:1.25rem;font-weight:500}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q-opt{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;cursor:pointer;font-size:13px;color:var(--text);text-align:left;transition:all .15s;font-family:inherit;line-height:1.4}
+.q-opt:hover:not(.locked){background:var(--bg2);border-color:var(--border2)}
+.q-opt.correct{background:var(--success-bg);border-color:var(--success-border);color:var(--success)}
+.q-opt.wrong{background:var(--error-bg);border-color:var(--error-border);color:var(--error)}
+.q-opt.locked{cursor:default}
+.q-explanation{font-size:12px;color:var(--text2);background:var(--gold-bg);border:1px solid #e8c07a;border-radius:var(--radius);padding:10px 14px;margin-top:12px;line-height:1.6;display:none}
+.q-explanation.show{display:block}
+
+/* Factory */
+.fac-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:1rem}
+.fac-col-title{font-size:11px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.fac-item{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:all .15s;font-size:13px}
+.fac-item .fi-name{color:var(--text);font-weight:500;margin-bottom:2px}
+.fac-item .fi-desc{color:var(--text3);font-size:11px}
+.fac-item.selected{border-color:var(--gold);background:var(--gold-bg)}
+.fac-item.matched{border-color:var(--success-border);background:var(--success-bg);cursor:default;opacity:.8}
+.fac-item.matched .fi-name{color:var(--success)}
+.fac-item.flash-ok{animation:fok .4s}
+.fac-item.flash-err{animation:ferr .4s}
+@keyframes fok{0%,100%{background:var(--bg2)}50%{background:#C0DD97}}
+@keyframes ferr{0%,100%{background:var(--bg2)}50%{background:#F7C1C1}}
+.fac-timer{font-size:28px;font-weight:500;color:var(--text);text-align:center;margin-bottom:.75rem;font-variant-numeric:tabular-nums}
+.fac-timer.urgent{color:#E24B4A}
+.fac-indicators{display:flex;gap:6px;justify-content:center;margin-bottom:.75rem}
+.fac-dot{width:26px;height:26px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text3);font-weight:500}
+.fac-dot.ok{background:var(--success-bg);border-color:var(--success-border);color:var(--success)}
+.fac-dot.err{background:var(--error-bg);border-color:var(--error-border);color:var(--error)}
+.fac-instructions{background:var(--gold-bg);border:1px solid #e8c07a;border-radius:var(--radius);padding:10px 16px;font-size:12px;color:var(--gold-dark);text-align:center;margin-bottom:1rem}
+
+/* Results */
+.res-trophy{font-size:60px;text-align:center;margin:.5rem 0}
+.res-total{font-size:40px;font-weight:500;color:var(--gold);text-align:center;margin:.5rem 0}
+.res-pts-lbl{font-size:13px;color:var(--text3);text-align:center;margin-bottom:1rem}
+.res-badge{display:inline-block;background:var(--gold-bg);color:var(--gold-dark);font-size:13px;font-weight:600;padding:6px 20px;border-radius:20px;margin-bottom:1rem;border:1px solid #e8c07a}
+.res-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px}
+.res-row:last-child{border-bottom:none}
+.res-lbl{color:var(--text2)}
+.res-val{font-weight:600;color:var(--gold)}
+.res-cert{border:1px solid var(--gold);border-radius:var(--radius-lg);padding:1.25rem;text-align:center;margin:1rem 0;background:var(--gold-bg)}
+.res-cert-title{font-size:10px;color:var(--text3);letter-spacing:3px;text-transform:uppercase;margin-bottom:5px}
+.res-cert-name{font-size:17px;font-weight:600;color:var(--gold);margin-bottom:5px}
+.res-cert-desc{font-size:12px;color:var(--gold-dark)}
+
+/* Nav breadcrumb */
+.g-nav{font-size:12px;color:var(--text3);margin-bottom:1.5rem;display:flex;align-items:center;gap:6px}
+.g-nav span{cursor:pointer;color:var(--gold)}
+.g-nav span:hover{text-decoration:underline}
+
+@media(max-width:520px){
+  .q-opts{grid-template-columns:1fr}
+  .fac-layout{grid-template-columns:1fr}
+  .g-metric-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="wt">
+
+<!-- INTRO -->
+<div class="g-scr active" id="s-intro">
+  <div class="g-center" style="padding:1rem 0">
+    <div class="wt-logo">WALTER TOSTO S.p.A.</div>
+    <div class="wt-tag">L'Impero dell'Acciaio — Il Gioco</div>
+    <div class="wt-divider"></div>
+    <div class="g-card" style="max-width:580px;margin:0 auto 1.5rem;text-align:left">
+      <p style="font-size:14px;line-height:1.75;color:#333;margin-bottom:.75rem">
+        Nel <strong>1960</strong>, Walter Tosto — un giovane fabbro di Chieti — aprì una piccola officina artigianale.
+        Iniziò producendo ringhiere. Oggi la sua creazione è uno dei leader mondiali nella produzione di apparecchiature
+        per l'industria Oil &amp; Gas, petrolchimica e nucleare, con stabilimenti in Italia e Romania.
+      </p>
+      <p class="intro-quote">"Idee innovative, nuove tecnologie e soluzioni che aggiungono valore" — Visione aziendale</p>
+    </div>
+    <div class="g-metric-grid" style="max-width:580px;margin:0 auto 1.5rem">
+      <div class="g-metric"><div class="g-metric-val">1960</div><div class="g-metric-lbl">Anno di fondazione</div></div>
+      <div class="g-metric"><div class="g-metric-val">6+</div><div class="g-metric-lbl">Stabilimenti produttivi</div></div>
+      <div class="g-metric"><div class="g-metric-val">9</div><div class="g-metric-lbl">Settori industriali</div></div>
+      <div class="g-metric"><div class="g-metric-val">60+</div><div class="g-metric-lbl">Anni di esperienza</div></div>
+    </div>
+    <div style="margin-bottom:2rem">
+      <button class="g-btn" onclick="showScreen('s-storia')"><i class="ti ti-history"></i> Scopri la storia</button>
+      <button class="g-btn primary" onclick="showScreen('s-quiz');startQuiz()"><i class="ti ti-player-play"></i> Inizia il quiz</button>
+    </div>
+    <p style="font-size:12px;color:var(--text3)">Il gioco ha 3 fasi: storia interattiva → quiz di 8 domande → mini-gioco in fabbrica</p>
+  </div>
+</div>
+
+<!-- STORIA -->
+<div class="g-scr" id="s-storia">
+  <div class="g-nav"><span onclick="showScreen('s-intro')"><i class="ti ti-arrow-left"></i> Intro</span> › Storia</div>
+  <div class="g-h2 g-center">La storia di Walter Tosto</div>
+  <div class="g-sub g-center">Clicca su ogni tappa per scoprire i dettagli — poi inizia il quiz!</div>
+  <div class="tl-wrap" id="timeline"></div>
+  <div class="g-center" style="margin-top:1.5rem">
+    <button class="g-btn primary" onclick="showScreen('s-quiz');startQuiz()"><i class="ti ti-arrow-right"></i> Inizia il quiz</button>
+    <button class="g-btn" onclick="showScreen('s-intro')">Indietro</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="g-scr" id="s-quiz">
+  <div class="g-nav"><span onclick="showScreen('s-intro')"><i class="ti ti-arrow-left"></i> Intro</span> › Quiz</div>
+  <div class="q-header">
+    <span id="q-counter">Domanda 1 di 8</span>
+    <span class="q-pts" id="q-pts">0 punti</span>
+  </div>
+  <div class="q-bar-wrap"><div class="q-bar-fill" id="q-bar" style="width:0%"></div></div>
+  <div class="g-card">
+    <div class="q-text" id="q-text"></div>
+    <div class="q-opts" id="q-opts"></div>
+    <div class="q-explanation" id="q-expl"></div>
+  </div>
+  <div class="g-center" style="margin-top:1rem">
+    <button class="g-btn primary" id="q-next-btn" style="display:none" onclick="nextQuestion()">Prossima domanda <i class="ti ti-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- FABBRICA -->
+<div class="g-scr" id="s-fabbrica">
+  <div class="g-nav"><span onclick="showScreen('s-intro')"><i class="ti ti-arrow-left"></i> Intro</span> › Quiz › <strong>Fabbrica</strong></div>
+  <div class="g-h2 g-center"><i class="ti ti-building-factory-2"></i> Abbina l'attrezzatura al settore</div>
+  <div class="fac-instructions">Seleziona un'apparecchiatura a <strong>sinistra</strong>, poi clicca il settore corretto a <strong>destra</strong></div>
+  <div class="fac-indicators" id="fac-dots"></div>
+  <div class="fac-timer" id="fac-timer">60</div>
+  <div class="fac-layout">
+    <div>
+      <div class="fac-col-title"><i class="ti ti-settings"></i> Apparecchiature Walter Tosto</div>
+      <div id="fac-equip"></div>
+    </div>
+    <div>
+      <div class="fac-col-title"><i class="ti ti-briefcase"></i> Settori industriali</div>
+      <div id="fac-sectors"></div>
+    </div>
+  </div>
+</div>
+
+<!-- RISULTATI -->
+<div class="g-scr" id="s-risultati">
+  <div class="g-center">
+    <div class="res-trophy" id="res-trophy">🏆</div>
+    <div class="g-h2">Risultati finali</div>
+    <div class="res-total" id="res-total">0</div>
+    <div class="res-pts-lbl">punti totalizzati</div>
+    <div class="res-badge" id="res-badge">Apprendista</div>
+    <div class="g-card" style="max-width:500px;margin:0 auto 1rem;text-align:left">
+      <div class="res-row"><span class="res-lbl"><i class="ti ti-help-circle"></i> Punti quiz</span><span class="res-val" id="r-quiz">0</span></div>
+      <div class="res-row"><span class="res-lbl"><i class="ti ti-building-factory-2"></i> Punti fabbrica</span><span class="res-val" id="r-fac">0</span></div>
+      <div class="res-row"><span class="res-lbl"><i class="ti ti-bolt"></i> Bonus velocità</span><span class="res-val" id="r-bonus">0</span></div>
+    </div>
+    <div class="res-cert g-card" style="max-width:500px;margin:0 auto 1rem">
+      <div class="res-cert-title">★ Certificazione Walter Tosto Academy ★</div>
+      <div class="res-cert-name" id="res-cert-name">—</div>
+      <div class="res-cert-desc" id="res-cert-desc">—</div>
+    </div>
+    <div style="margin-top:1.5rem">
+      <button class="g-btn primary" onclick="resetGame()"><i class="ti ti-refresh"></i> Gioca ancora</button>
+      <button class="g-btn" onclick="showScreen('s-storia')">Rileggi la storia</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const state={score:0,quizScore:0,facScore:0,bonusScore:0,qIdx:0,facTimer:null,facSecs:60,selEquip:null,matched:[]};
+
+const timeline=[
+  {y:"1960",t:"Fondazione dell'azienda",d:"Walter Tosto, giovane fabbro, apre una piccola officina artigianale a Chieti Scalo (Abruzzo). I primi prodotti sono ringhiere e manufatti in ferro battuto. Da questo umile inizio nascerà uno dei leader mondiali nelle apparecchiature industriali."},
+  {y:"1964",t:"Primo serbatoio industriale",d:"L'azienda produce il suo primo serbatoio industriale, segnando il passaggio dall'artigianato alla produzione su scala industriale. È l'inizio di una nuova era per Walter Tosto."},
+  {y:"1970",t:"Settore vitivinicolo e oleario",d:"Walter Tosto si specializza nella produzione di serbatoi per vino e olio, servendo l'industria agroalimentare italiana in piena espansione."},
+  {y:"1980",t:"Specializzazione in acciaio inossidabile",d:"L'azienda si focalizza sui serbatoi in acciaio inox per l'industria alimentare e farmaceutica, ampliando il catalogo prodotti e la base di clientela nazionale."},
+  {y:"1984",t:"Costituzione come Società per Azioni",d:"Walter Tosto SpA viene formalmente costituita come società per azioni. L'azienda si struttura come una moderna impresa industriale, pronta per la crescita internazionale."},
+  {y:"1994",t:"Ingresso in Oil & Gas e petrolchimica",d:"Walter Tosto entra nei mercati critici Oil & Gas e petrolchimico, producendo apparecchiature ad alta pressione — reattori, colonne, separatori — per raffinerie e impianti chimici in tutto il mondo."},
+  {y:"1996",t:"Luca Tosto diventa CEO",d:"Luca Tosto, figlio del fondatore Walter, assume la guida dell'azienda come Amministratore Delegato. Le sorelle Catia ed Emanuela Tosto collaborano attivamente nella gestione aziendale."},
+  {y:"2000",t:"Stabilimento portuale di Ortona",d:"Viene acquisito e attrezzato uno stabilimento affacciato sul mare Adriatico ad Ortona. Questo permette di costruire e spedire apparecchiature di dimensioni eccezionali direttamente via nave verso i clienti internazionali."},
+  {y:"2011",t:"Certificazione nucleare ASME N",d:"Walter Tosto ottiene la prestigiosa certificazione ASME N per apparecchiature nucleari, uno standard tra i più rigorosi al mondo. Questo apre le porte al settore nucleare e alle applicazioni Big Science (acceleratori di particelle, ITER, ecc.)."},
+  {y:"2015",t:"Fresa Waldrich Coburg di classe mondiale",d:"Viene installata una fresatrice Waldrich Coburg di ultima generazione — una delle più grandi e precise al mondo. Amplia enormemente le capacità di lavorazione meccanica per pezzi di grande dimensione e alta precisione."},
+  {y:"2021",t:"Impianto di electron beam processing",d:"Viene inaugurato un avanzato impianto di lavorazione a fascio di elettroni. Questa tecnologia all'avanguardia consente trattamenti superficiali e saldature di altissima qualità, posizionando Walter Tosto all'avanguardia dell'innovazione industriale."}
+];
+
+const questions=[
+  {q:"In che anno Walter Tosto fondò l'azienda a Chieti Scalo?",opts:["1955","1960","1968","1972"],c:1,e:"Walter Tosto fondò l'azienda nel 1960 come fabbro artigianale, producendo inizialmente ringhiere in ferro battuto. Da quella piccola officina nacque un colosso industriale."},
+  {q:"Con quale attività iniziò la carriera di Walter Tosto?",opts:["Ingegnere chimico in raffineria","Fabbro che produceva ringhiere","Saldatore in cantiere navale","Tecnico in impianto petrolifero"],c:1,e:"Walter Tosto iniziò come fabbro artigianale. La sua abilità nel lavorare il ferro lo portò gradualmente, attraverso decenni di lavoro e innovazione, a guidare un'azienda leader mondiale."},
+  {q:"In quale anno fu prodotto il primo serbatoio industriale da Walter Tosto?",opts:["1961","1963","1964","1967"],c:2,e:"Il primo serbatoio fu prodotto nel 1964, segnando il passaggio cruciale dall'artigianato alla produzione industriale vera e propria. Da quel momento non si tornò più indietro."},
+  {q:"Chi è diventato CEO di Walter Tosto SpA nel 1996?",opts:["Catia Tosto","Emanuela Tosto","Luca Tosto","Roberto Tosto"],c:2,e:"Luca Tosto, figlio del fondatore Walter, assunse la carica di CEO nel 1996, garantendo la continuità familiare. Le sorelle Catia ed Emanuela collaborano nella gestione aziendale."},
+  {q:"Dove si trovano i principali stabilimenti produttivi di Walter Tosto?",opts:["Milano e Torino","Roma e Napoli","Chieti Scalo e Ortona","Bologna e Ancona"],c:2,e:"L'azienda ha sei stabilimenti a Chieti Scalo e uno strategico stabilimento portuale ad Ortona (Abruzzo). Ha anche sussidiarie in Romania (Bucharest e Oltenița)."},
+  {q:"Quale importante certificazione fu ottenuta nel 2011 da Walter Tosto?",opts:["ISO 9001 versione 4","ASME N nucleare","GOST certificazione russa","EN 13445 europea"],c:1,e:"Nel 2011 Walter Tosto ottenne la certificazione ASME N per apparecchiature nucleari, uno dei riconoscimenti più rigorosi e prestigiosi al mondo nel settore industriale."},
+  {q:"In quale anno Walter Tosto SpA si è costituita formalmente come società per azioni?",opts:["1980","1982","1984","1988"],c:2,e:"Nel 1984 Walter Tosto SpA venne formalmente costituita come società per azioni, completando la transizione da impresa familiare a strutturata realtà industriale."},
+  {q:"Quale tecnologia innovativa fu inaugurata nel 2021?",opts:["Forno laser a fibra","Impianto di electron beam processing","Pressa idrostatica 10.000 ton","Tornio CNC a 9 assi"],c:1,e:"Nel 2021 fu inaugurato un impianto di lavorazione a fascio di elettroni (electron beam), tecnologia d'avanguardia per trattamenti e saldature di altissima qualità."}
+];
+
+const equipment=[
+  {id:"e1",name:"Reattore di idrocracking",desc:"Reattore ad alta pressione per raffinazione del petrolio",sector:"s1"},
+  {id:"e2",name:"Convertitore di ammoniaca",desc:"Reattore per la sintesi di ammoniaca sotto pressione",sector:"s2"},
+  {id:"e3",name:"Serbatoio in acciaio inox",desc:"Contenitore igienico per prodotti alimentari e farmaceutici",sector:"s3"},
+  {id:"e4",name:"Componenti nucleari ASME N",desc:"Apparecchiature certificate per reattori nucleari",sector:"s4"},
+  {id:"e5",name:"Colonna di distillazione",desc:"Torre per la separazione di composti chimici",sector:"s5"}
+];
+
+const sectors=[
+  {id:"s1",name:"Raffineria",desc:"Raffinazione e lavorazione del petrolio grezzo"},
+  {id:"s2",name:"Impianto fertilizzanti",desc:"Produzione di fertilizzanti azotati"},
+  {id:"s3",name:"Industria alimentare/farmaceutica",desc:"Food & Pharma, settore igienico-sanitario"},
+  {id:"s4",name:"Centrale nucleare",desc:"Energia nucleare e applicazioni Big Science"},
+  {id:"s5",name:"Impianto petrolchimico",desc:"Produzione di derivati chimici da petrolio"}
+];
+
+function showScreen(id){
+  document.querySelectorAll('.g-scr').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildTimeline(){
+  const tl=document.getElementById('timeline');
+  if(tl.children.length>0)return;
+  const sorted=[...timeline].sort((a,b)=>parseInt(a.y)-parseInt(b.y));
+  sorted.forEach(item=>{
+    const div=document.createElement('div');
+    div.className='tl-item';
+    div.innerHTML=`<span class="tl-hint">+ dettagli</span><div class="tl-year">${item.y}</div><div class="tl-text">${item.t}</div><div class="tl-detail">${item.d}</div>`;
+    div.onclick=()=>{div.classList.toggle('open');div.querySelector('.tl-hint').textContent=div.classList.contains('open')?'− chiudi':'+ dettagli';};
+    tl.appendChild(div);
+  });
+}
+
+function startQuiz(){
+  state.qIdx=0;state.quizScore=0;
+  document.getElementById('q-pts').textContent='0 punti';
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q=questions[state.qIdx];
+  if(!q){startFactory();return;}
+  document.getElementById('q-counter').textContent=`Domanda ${state.qIdx+1} di ${questions.length}`;
+  document.getElementById('q-bar').style.width=`${(state.qIdx/questions.length)*100}%`;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-expl').className='q-explanation';
+  document.getElementById('q-expl').textContent='';
+  document.getElementById('q-next-btn').style.display='none';
+  const opts=document.getElementById('q-opts');
+  opts.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='q-opt';btn.textContent=opt;
+    btn.onclick=()=>answerQuestion(i);
+    opts.appendChild(btn);
+  });
+}
+
+function answerQuestion(chosen){
+  const q=questions[state.qIdx];
+  const btns=document.querySelectorAll('.q-opt');
+  btns.forEach(b=>b.classList.add('locked'));
+  btns[q.c].classList.add('correct');
+  if(chosen===q.c){state.quizScore+=100;document.getElementById('q-pts').textContent=`${state.quizScore} punti`;}
+  else btns[chosen].classList.add('wrong');
+  const expl=document.getElementById('q-expl');
+  expl.textContent=q.e;expl.classList.add('show');
+  const nb=document.getElementById('q-next-btn');
+  nb.style.display='inline-block';
+  nb.textContent=state.qIdx<questions.length-1?'Prossima domanda →':'Vai alla fabbrica →';
+}
+
+function nextQuestion(){state.qIdx++;if(state.qIdx>=questions.length){startFactory();}else{renderQuestion();}}
+
+function startFactory(){
+  showScreen('s-fabbrica');
+  state.facScore=0;state.bonusScore=0;state.selEquip=null;state.matched=[];
+  state.facSecs=60;buildFactory();
+  if(state.facTimer)clearInterval(state.facTimer);
+  state.facTimer=setInterval(()=>{
+    state.facSecs--;
+    const t=document.getElementById('fac-timer');
+    t.textContent=state.facSecs;
+    if(state.facSecs<=10)t.classList.add('urgent');
+    if(state.facSecs<=0){clearInterval(state.facTimer);endFactory();}
+  },1000);
+}
+
+function buildFactory(){
+  const dots=document.getElementById('fac-dots');
+  dots.innerHTML=equipment.map((_,i)=>`<div class="fac-dot" id="dot-${i}">${i+1}</div>`).join('');
+  const shuffled=[...sectors].sort(()=>Math.random()-.5);
+  document.getElementById('fac-equip').innerHTML='';
+  document.getElementById('fac-sectors').innerHTML='';
+  equipment.forEach(item=>{
+    const d=document.createElement('div');
+    d.className='fac-item';d.id='eq-'+item.id;
+    d.innerHTML=`<div class="fi-name">${item.name}</div><div class="fi-desc">${item.desc}</div>`;
+    d.onclick=()=>selectEquip(item.id,d);
+    document.getElementById('fac-equip').appendChild(d);
+  });
+  shuffled.forEach(s=>{
+    const d=document.createElement('div');
+    d.className='fac-item';d.id='sec-'+s.id;
+    d.innerHTML=`<div class="fi-name">${s.name}</div><div class="fi-desc">${s.desc}</div>`;
+    d.onclick=()=>selectSector(s.id,d);
+    document.getElementById('fac-sectors').appendChild(d);
+  });
+}
+
+function selectEquip(id,el){
+  if(el.classList.contains('matched'))return;
+  document.querySelectorAll('#fac-equip .fac-item').forEach(e=>e.classList.remove('selected'));
+  state.selEquip=id;el.classList.add('selected');
+}
+
+function selectSector(secId,el){
+  if(!state.selEquip||el.classList.contains('matched'))return;
+  const equip=equipment.find(e=>e.id===state.selEquip);
+  const eqEl=document.getElementById('eq-'+state.selEquip);
+  if(equip.sector===secId){
+    el.classList.add('matched');eqEl.classList.remove('selected');eqEl.classList.add('matched');
+    el.classList.add('flash-ok');eqEl.classList.add('flash-ok');
+    state.facScore+=150;state.matched.push(state.selEquip);state.selEquip=null;
+    const dotIdx=equipment.findIndex(e=>e.id===equip.id);
+    const dot=document.getElementById('dot-'+dotIdx);
+    if(dot){dot.textContent='✓';dot.classList.add('ok');}
+    if(state.matched.length===equipment.length){clearInterval(state.facTimer);state.bonusScore=state.facSecs*5;setTimeout(endFactory,700);}
+  } else {
+    eqEl.classList.add('flash-err');el.classList.add('flash-err');
+    setTimeout(()=>{eqEl.classList.remove('flash-err');el.classList.remove('flash-err');},400);
+  }
+}
+
+function endFactory(){
+  clearInterval(state.facTimer);
+  state.score=state.quizScore+state.facScore+state.bonusScore;
+  showResults();
+}
+
+function showResults(){
+  showScreen('s-risultati');
+  document.getElementById('r-quiz').textContent=state.quizScore+' pt';
+  document.getElementById('r-fac').textContent=state.facScore+' pt';
+  document.getElementById('r-bonus').textContent=state.bonusScore+' pt';
+  document.getElementById('res-total').textContent=state.score;
+  let rank,cert,desc,trophy;
+  if(state.score>=1800){rank='Presidente & CEO';cert='Eccellenza Industriale';desc='Hai dimostrato la padronanza totale del mondo Walter Tosto. Degno erede del fondatore!';trophy='🏆';}
+  else if(state.score>=1300){rank='Direttore Generale';cert='Competenza Avanzata';desc='Ottima conoscenza dell\'azienda e dei processi industriali. Risultato eccellente!';trophy='🥇';}
+  else if(state.score>=800){rank='Ingegnere Senior';cert='Competenza Certificata';desc='Buona padronanza della storia aziendale e dei settori industriali serviti da Walter Tosto.';trophy='🥈';}
+  else if(state.score>=400){rank='Tecnico Qualificato';cert='Conoscenza di Base';desc='Discreta conoscenza dell\'azienda. Rileggi la storia e riprova per migliorare!';trophy='🥉';}
+  else{rank='Apprendista';cert='In Formazione';desc='Hai ancora molto da scoprire su Walter Tosto SpA. Non arrenderti, riprova!';trophy='⚙️';}
+  document.getElementById('res-trophy').textContent=trophy;
+  document.getElementById('res-badge').textContent=rank;
+  document.getElementById('res-cert-name').textContent=cert;
+  document.getElementById('res-cert-desc').textContent=desc;
+}
+
+function resetGame(){
+  state.score=0;state.quizScore=0;state.facScore=0;state.bonusScore=0;state.qIdx=0;
+  if(state.facTimer)clearInterval(state.facTimer);
+  showScreen('s-intro');
+}
+
+buildTimeline();
+</script>
+</body>
+</html>
